@@ -1,4 +1,5 @@
 <script lang="ts">
+import Decisions from "#lib/components/Decisions.svelte";
 import Hero from "#lib/components/Hero.svelte";
 </script>
 
@@ -11,3 +12,4 @@ import Hero from "#lib/components/Hero.svelte";
 </svelte:head>
 
 <Hero />
+<Decisions />

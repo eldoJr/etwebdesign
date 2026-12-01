@@ -34,11 +34,12 @@ const tones = {
 	class="ghost pointer-events-none absolute z-20 block h-10 w-20 select-none will-change-transform {className}"
 >
 	<svg
-		class="absolute top-0 left-0 size-4 {tones[tone].icon}"
+		class="absolute top-0 left-0 size-4 overflow-visible {tones[tone].icon}"
 		viewBox="0 0 24 24"
 		fill="currentColor"
-		stroke="currentColor"
-		stroke-width="2"
+		stroke="#fff"
+		stroke-width="3.5"
+		paint-order="stroke"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 	>

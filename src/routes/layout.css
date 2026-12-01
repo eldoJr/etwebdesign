@@ -28,16 +28,37 @@
 }
 
 /* Frosted glass surface for the header pills and menus. */
+/* Frosted glass surface for the header pills and menus. The --glass-* values
+   switch to a dark variant while a dark section is behind the header. */
 @utility glass {
-	background: color-mix(in oklab, var(--color-surface) 58%, transparent);
-	border: 1px solid color-mix(in oklab, var(--color-line) 55%, white);
+	color: var(--glass-text, var(--color-ink));
+	background: var(
+		--glass-bg,
+		color-mix(in oklab, var(--color-surface) 58%, transparent)
+	);
+	border: 1px solid
+		var(--glass-border, color-mix(in oklab, var(--color-line) 55%, white));
 	-webkit-backdrop-filter: blur(16px) saturate(1.6);
 	backdrop-filter: blur(16px) saturate(1.6);
 	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.85),
+		inset 0 1px 0 var(--glass-highlight, rgb(255 255 255 / 0.85)),
 		inset 0 -1px 0 rgb(17 17 17 / 0.04),
 		0 1px 2px rgb(17 17 17 / 0.05),
 		0 10px 28px -14px rgb(17 17 17 / 0.22);
+	/* No colour transition: Chrome fails to repaint a transitioning background
+	   under backdrop-filter on the nav rail, leaving it unfilled. */
+}
+
+.header-on-dark {
+	--glass-text: var(--color-bg);
+	--glass-bg: rgb(18 18 18 / 0.55);
+	--glass-border: rgb(255 255 255 / 0.14);
+	--glass-highlight: rgb(255 255 255 / 0.14);
+	/* Nav link colours on dark glass: 7:1 and 17:1 on the pill. */
+	--nav-muted: #a6a39a;
+	--nav-strong: var(--color-bg);
+	--nav-active-bg: var(--color-bg);
+	--nav-active-text: var(--color-ink);
 }
 
 @layer base {

@@ -64,7 +64,7 @@ $effect(() => {
 	<button
 		type="button"
 		popovertarget="site-menu"
-		class="glass inline-flex min-h-10 items-center rounded-full px-4 font-mono text-xs transition-[scale] active:scale-95 md:hidden"
+		class="glass inline-flex min-h-10 items-center rounded-full px-4 font-mono text-xs transition-[scale] duration-150 active:scale-95 md:hidden"
 	>
 		Menu
 	</button>
@@ -170,27 +170,27 @@ $effect(() => {
 
 <style>
 	.link {
-		color: var(--color-muted);
+		color: var(--nav-muted, var(--color-muted));
 		transition: color 0.2s;
 	}
 
 	.link:hover,
 	.link:focus-visible {
-		color: var(--color-ink);
+		color: var(--nav-strong, var(--color-ink));
 	}
 
 	/* Brand and ink are the same colour, so the current page is marked by
 	   weight (Space Mono keeps its width when bold) and by the lens. */
 	.link[aria-current='page'] {
-		color: var(--color-brand);
+		color: var(--nav-strong, var(--color-brand));
 		font-weight: 700;
 	}
 
 	/* Mobile menu and the no-script fallback mark the current page with a fill. */
 	@media (width < 48rem) {
 		.link[aria-current='page'] {
-			background: var(--color-brand);
-			color: var(--color-on-brand);
+			background: var(--nav-active-bg, var(--color-brand));
+			color: var(--nav-active-text, var(--color-on-brand));
 		}
 	}
 
