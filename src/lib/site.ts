@@ -467,3 +467,65 @@ export const servicePillars: ServicePillar[] = [
 		],
 	},
 ];
+
+/** PLACEHOLDER: names, roles and portraits until the real ones are ready. */
+export const team = [
+	{ name: "Eldo", role: "Design & Brand", photo: "/team/eldo.svg" },
+	{ name: "Taibo", role: "Code & Systems", photo: "/team/taibo.svg" },
+];
+
+export interface Value {
+	title: string;
+	text: string;
+	tone: "ink" | "accent" | "paper";
+}
+
+export const values: Value[] = [
+	{
+		title: "No templates.",
+		text: "Every project starts with a blank page. Your brand isn’t off the shelf, so your website isn’t either.",
+		tone: "ink",
+	},
+	{
+		title: "Fast is beautiful.",
+		text: "A page still loading after three seconds has already lost. We build light, and we measure it.",
+		tone: "accent",
+	},
+	{
+		title: "You talk to us.",
+		text: "No account manager, no ticket number. The two people building your site are the two who answer.",
+		tone: "paper",
+	},
+	{
+		title: "Details are design.",
+		text: "The spacing, the hover, the last pixel. That is where a site starts to feel right.",
+		tone: "ink",
+	},
+	{
+		title: "Built to last.",
+		text: "Clean code, honest hosting and a proper handover, so your site keeps working long after launch.",
+		tone: "accent",
+	},
+];
+
+export const tools: {
+	name: string;
+	style: "ink" | "accent" | "outline" | "plain";
+}[] = [
+	{ name: "Figma", style: "ink" },
+	{ name: "SvelteKit", style: "accent" },
+	{ name: "TypeScript", style: "outline" },
+	{ name: "GSAP", style: "plain" },
+	{ name: "WebGL", style: "ink" },
+	{ name: "Tailwind", style: "outline" },
+	{ name: "Astro", style: "plain" },
+	{ name: "Shopify", style: "accent" },
+	{ name: "Vite", style: "outline" },
+	{ name: "Git", style: "plain" },
+	{ name: "HTML", style: "ink" },
+	{ name: "CSS", style: "outline" },
+	{ name: "Node.js", style: "plain" },
+	{ name: "Cloudflare", style: "accent" },
+	{ name: "Stripe", style: "outline" },
+	{ name: "Plausible", style: "ink" },
+];

@@ -3,16 +3,16 @@
   <title>Placeholder portrait of Eldo</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0" stop-color="#3a3936"/>
+      <stop offset="0" stop-color="#232220"/>
       <stop offset="1" stop-color="#161616"/>
     </linearGradient>
     <radialGradient id="light" cx="0.7" cy="0.2" r="0.8">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#6a6862"/>
-      <stop offset="1" stop-color="#2b2a28"/>
+      <stop offset="1" stop-color="#55534e"/>
     </linearGradient>
   </defs>
   <rect width="800" height="1000" fill="url(#bg)"/>

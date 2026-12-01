@@ -3,16 +3,16 @@
   <title>Placeholder portrait of Taibo</title>
   <defs>
     <linearGradient id="bg" x1="1" y1="0" x2="0.4" y2="1">
-      <stop offset="0" stop-color="#34332f"/>
+      <stop offset="0" stop-color="#232220"/>
       <stop offset="1" stop-color="#121212"/>
     </linearGradient>
     <radialGradient id="light" cx="0.25" cy="0.15" r="0.85">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#75736c"/>
-      <stop offset="1" stop-color="#262523"/>
+      <stop offset="1" stop-color="#55534e"/>
     </linearGradient>
   </defs>
   <rect width="800" height="1000" fill="url(#bg)"/>
