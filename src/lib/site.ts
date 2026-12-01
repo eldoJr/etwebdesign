@@ -7,7 +7,16 @@ export const site = {
 	name: "etwebdesign",
 	/** PLACEHOLDER: replace with the real inbox. */
 	email: "hello@etwebdesign.ch",
-	place: "Basel region, Switzerland",
+	place: "Vadodara, Gujarat, India",
+	/** PLACEHOLDER: shown on the contact page once filled in, e.g. "061 000 00 00". */
+	phone: "",
+	/**
+	 * Where the contact form posts. Use any form service that accepts a POST
+	 * with form data and answers with JSON (Formspree, Basin, Web3Forms, or
+	 * your own endpoint). Empty: the form opens the visitor's email app with
+	 * the message filled in instead.
+	 */
+	formEndpoint: "",
 	/** PLACEHOLDER: add profile URLs; entries without a URL are not shown. */
 	socials: [
 		{ name: "Instagram", url: "" },
@@ -612,3 +621,35 @@ export const faqs = [
 		a: "If you want us to. Our care plans cover Swiss hosting, updates, backups and small changes, all with one person to call.",
 	},
 ];
+
+export const projectTypes = [
+	"One-page site",
+	"Website",
+	"Online shop",
+	"Web app",
+	"Brand",
+	"Something else",
+];
+export const budgets = [
+	"Under $3k",
+	"$3–6k",
+	"$6–12k",
+	"Over $12k",
+	"Not sure yet",
+];
+
+/**
+ * PLACEHOLDER: legal details for the imprint and privacy policy. Replace every
+ * value in [brackets] before launch.
+ */
+export const company = {
+	legalName: "[Company name and legal form, e.g. etwebdesign GmbH]",
+	street: "[Street and number]",
+	city: "[Postcode and town], Switzerland",
+	uid: "[UID number, e.g. CHE-123.456.789]",
+	register: "[Commercial register office, e.g. Basel-Stadt]",
+	representatives: "[Names of the people authorised to represent the company]",
+	hosting: "[Hosting provider, e.g. Infomaniak Network SA, Geneva]",
+	/** ISO date the legal pages were last reviewed. */
+	updated: "2026-12-01",
+};

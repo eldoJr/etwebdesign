@@ -5,6 +5,12 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<script>
+			// The loader shows while this class is set. The timeout is a safety
+			// net in case scripts fail, so the page is never stuck behind it.
+			document.documentElement.classList.add('is-loading');
+			setTimeout(() => document.documentElement.classList.remove('is-loading'), 8000);
+		</script>
+		<script>
 			// Hide the hero until its intro takes over, so it doesn't flash.
 			// layout.css reveals it after a few seconds if scripts never run.
 			if (

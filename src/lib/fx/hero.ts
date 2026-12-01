@@ -12,6 +12,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { type GhostElements, Ghosts } from "./ghosts.ts";
 import { InkFluid } from "./ink-fluid.ts";
+import { loaderDone } from "./loader.ts";
 import { screenLength } from "./svg.ts";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -218,7 +219,8 @@ export function setupHero(refs: HeroRefs): () => void {
 		cleanups.push(() => {
 			cancelled = true;
 		});
-		document.fonts.ready.then(() => {
+		// Start once fonts are in and the loader has lifted.
+		Promise.all([document.fonts.ready, loaderDone]).then(() => {
 			if (cancelled) return;
 			fluid.resize();
 			timeline = playBuild();

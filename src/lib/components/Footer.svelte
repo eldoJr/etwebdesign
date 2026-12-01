@@ -7,6 +7,17 @@ const socials = site.socials.filter((social) => social.url);
 const letters = [...site.name];
 const year = new Date().getFullYear();
 
+// "#top" is the sticky header, which is always in view, so the browser would
+// not scroll. Scroll to the top ourselves and move focus there for keyboards.
+function toTop(event: MouseEvent) {
+	event.preventDefault();
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+	document
+		.querySelector<HTMLElement>("header a")
+		?.focus({ preventScroll: true });
+}
+
 let footer: HTMLElement;
 let stage: HTMLElement;
 let canvas: HTMLCanvasElement;
@@ -45,6 +56,7 @@ onMount(() =>
 		</div>
 		<a
 			href="#top"
+			onclick={toTop}
 			class="top flex-none self-center rounded-full border border-white/30 px-3.5 py-2 font-mono text-xs whitespace-nowrap max-md:self-end"
 		>
 			Back to top <span aria-hidden="true">↑</span>
@@ -92,7 +104,7 @@ onMount(() =>
 			role="img"
 			aria-label={site.name}
 			data-text={site.name}
-			class="word relative m-0 mt-2 flex justify-center font-display text-[length:15.5cqi] leading-[0.78] tracking-[-0.05em] whitespace-nowrap select-none"
+			class="word relative m-0 mt-2 flex justify-center font-display text-[length:15.5cqi] leading-[0.78] tracking-[-0.05em] whitespace-nowrap select-none pointer-events-none"
 			class:is-inked={inked}
 		>
 			{#each letters as letter, i (i)}<span bind:this={glyphs[i]} aria-hidden="true" class="inline-block"
