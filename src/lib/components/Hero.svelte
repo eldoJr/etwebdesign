@@ -75,8 +75,8 @@ onMount(() =>
 		bind:this={kicker}
 		class="flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-xs"
 	>
-		<p data-hero-hide>STUDIO FOR WEB DESIGN & DEVELOPMENT</p>
-		<p data-hero-hide>BASEL REGION, SWITZERLAND</p>
+		<p data-hero-hide>STUDIO FOR BRAND, WEB & DIGITAL PRODUCTS</p>
+		<p data-hero-hide>Vadodara, Gujarat, India</p>
 	</div>
 
 	<div class="@container">
@@ -87,7 +87,7 @@ onMount(() =>
 				? 'text-transparent'
 				: 'text-brand'}"
 		>
-			<span class="sr-only">{lines.join('')}</span>
+			<span class="sr-only">{lines.join('')}: brand, web and digital product studio in Basel</span>
 			{#each rows as { row, letters } (row)}
 				<span class="block whitespace-nowrap md:inline" aria-hidden="true">
 					{#each letters as { char, index } (index)}
@@ -98,35 +98,52 @@ onMount(() =>
 		</h1>
 	</div>
 
-	<div bind:this={meta} class="flex items-end justify-between gap-6">
-		<p
-			bind:this={claim}
-			data-hero-hide
-			class="text-[clamp(2rem,1.2rem+2.5vw,3.25rem)] leading-[1.2] font-semibold tracking-[-0.035em]"
-		>
-			<span class="block">Websites people</span>
-			<span bind:this={mark} class="relative inline-block text-brand">
-				never forget.
-				<svg
-					class="absolute -bottom-[0.26em] -left-[2%] h-[0.32em] w-[104%] overflow-visible"
-					viewBox="0 0 300 24"
-					preserveAspectRatio="none"
-					aria-hidden="true"
+	<div
+		bind:this={meta}
+		class="flex items-end justify-between gap-x-10 gap-y-8 max-md:flex-col max-md:items-start"
+	>
+		<div data-hero-hide class="max-w-[46rem]">
+			<p
+				bind:this={claim}
+				class="m-0 text-[clamp(2rem,1.2rem+2.5vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.035em] text-balance"
+			>
+				<span class="block">Brands, websites and apps</span>
+				people
+				<span bind:this={mark} class="relative inline-block text-brand">
+					never forget.
+					<svg
+						class="absolute -bottom-[0.26em] -left-[2%] h-[0.32em] w-[104%] overflow-visible"
+						viewBox="0 0 300 24"
+						preserveAspectRatio="none"
+						aria-hidden="true"
+					>
+						<path
+							bind:this={markPath}
+							d="M4 13C58 5 112 20 168 17S258 6 296 11"
+							class="fill-none stroke-accent"
+							stroke-width="7"
+							stroke-linecap="round"
+							vector-effect="non-scaling-stroke"
+						/>
+					</svg>
+				</span>
+			</p>
+		</div>
+
+		<div data-hero-hide class="flex flex-col items-end gap-5 max-md:items-start">
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-3 md:flex-row-reverse">
+				<a
+					href="/contact"
+					class="cta inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-xs text-bg no-underline"
 				>
-					<path
-						bind:this={markPath}
-						d="M4 13C58 5 112 20 168 17S258 6 296 11"
-						class="fill-none stroke-accent"
-						stroke-width="7"
-						stroke-linecap="round"
-						vector-effect="non-scaling-stroke"
-					/>
-				</svg>
-			</span>
-		</p>
-		<p data-hero-hide aria-hidden="true" class="font-mono text-xs">
-			Scroll <span class="nod inline-block">↓</span>
-		</p>
+					Start a project <span aria-hidden="true" class="arrow">→</span>
+				</a>
+				<a href="#services" class="explore font-mono text-xs text-ink">Explore our services</a>
+			</div>
+			<p aria-hidden="true" class="m-0 font-mono text-xs max-md:hidden">
+				Scroll <span class="nod inline-block">↓</span>
+			</p>
+		</div>
 	</div>
 
 	<!-- Design tool overlay used by the intro and the draggable selection box. -->
@@ -261,6 +278,47 @@ onMount(() =>
 		user-select: none;
 	}
 
+	.cta {
+		transition:
+			background-color 0.25s,
+			color 0.25s,
+			scale 0.15s;
+	}
+
+	.cta:hover,
+	.cta:focus-visible {
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+	}
+
+	.cta:active {
+		scale: 0.97;
+	}
+
+	.explore {
+		text-decoration: underline;
+		text-decoration-color: var(--color-line);
+		text-underline-offset: 4px;
+		transition: text-decoration-color 0.2s;
+	}
+
+	.explore:hover,
+	.explore:focus-visible {
+		text-decoration-color: var(--color-accent);
+	}
+
+	.arrow {
+		display: inline-block;
+		transition:
+			translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+			color 0.2s;
+	}
+
+	.cta:hover .arrow {
+		translate: 4px 0;
+	}
+
+
 	.nod {
 		animation: nod 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 	}
@@ -279,6 +337,11 @@ onMount(() =>
 		.build,
 		.palette,
 		.swatch {
+			transition: none;
+		}
+
+		.cta,
+		.arrow {
 			transition: none;
 		}
 

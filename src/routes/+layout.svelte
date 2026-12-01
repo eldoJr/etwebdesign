@@ -14,7 +14,7 @@ let { children }: LayoutProps = $props();
 
 <Header />
 <!-- Opaque and above the footer, so the page scrolls up off the footer. -->
-<main class="relative z-10 bg-bg">
+<main class="relative z-10 bg-bg rounded-b-3xl">
 	{@render children()}
 </main>
 <Footer />

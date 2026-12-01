@@ -9,10 +9,10 @@ import Work from "#lib/components/Work.svelte";
 </script>
 
 <svelte:head>
-	<title>etwebdesign | Websites people never forget</title>
+	<title>etwebdesign | Brand, web & digital product studio in Basel</title>
 	<meta
 		name="description"
-		content="etwebdesign is a studio for web design and development in the Basel region, Switzerland."
+		content="etwebdesign designs and builds brands, websites, online shops and web apps in the Basel region, Switzerland, and keeps them fast, found and up to date."
 	/>
 </svelte:head>
 

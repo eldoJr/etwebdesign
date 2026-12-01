@@ -114,8 +114,18 @@ onMount(() => {
 	hasLens = true;
 	updateEnds();
 
+	// Links such as #services-tab-ecommerce (from the hero) open that tab.
+	const fromHash = () => {
+		const slug = location.hash.replace("#services-tab-", "");
+		const index = servicePillars.findIndex((item) => item.slug === slug);
+		if (index >= 0) select(index);
+	};
+	fromHash();
+	window.addEventListener("hashchange", fromHash);
+
 	return () => {
 		cancelAnimationFrame(raf);
+		window.removeEventListener("hashchange", fromHash);
 		observer.disconnect();
 		lens?.destroy();
 	};
