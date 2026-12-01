@@ -46,6 +46,7 @@ onMount(() => {
 
 <header
 	bind:this={header}
+	id="top"
 	class="pointer-events-none sticky top-0 z-50 flex items-center justify-between px-4 py-4 sm:px-8 sm:py-6 [&>*]:pointer-events-auto"
 	class:header-on-dark={onDark}
 >

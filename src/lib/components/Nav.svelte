@@ -1,15 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import { createLiquidLens } from "#lib/fx/liquid-lens.ts";
+import { navigation as items } from "#lib/site.ts";
 import { page } from "$app/state";
-
-const items = [
-	{ label: "Home", href: "/" },
-	{ label: "Work", href: "/work" },
-	{ label: "About us", href: "/about" },
-	{ label: "Pricing", href: "/pricing" },
-	{ label: "Contact", href: "/contact" },
-];
 
 let menu: HTMLUListElement;
 let container: HTMLElement;

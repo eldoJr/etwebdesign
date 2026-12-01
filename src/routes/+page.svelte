@@ -1,7 +1,10 @@
 <script lang="ts">
 import Decisions from "#lib/components/Decisions.svelte";
 import Hero from "#lib/components/Hero.svelte";
+import Outro from "#lib/components/Outro.svelte";
+import Process from "#lib/components/Process.svelte";
 import Team from "#lib/components/Team.svelte";
+import Work from "#lib/components/Work.svelte";
 </script>
 
 <svelte:head>
@@ -15,3 +18,6 @@ import Team from "#lib/components/Team.svelte";
 <Hero />
 <Decisions />
 <Team />
+<Work />
+<Process />
+<Outro />
