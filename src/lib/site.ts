@@ -30,58 +30,222 @@ export const legal = [
 	{ label: "Terms", href: "/terms" },
 ];
 
+export interface StoryStep {
+	title: string;
+	text: string;
+}
+
 export interface Project {
 	slug: string;
 	title: string;
 	tools: string[];
 	year: string;
-	/** 2:1 preview image shown while hovering the row. */
+	/** Which service area the project mostly belongs to. */
+	service: string;
+	/** 2:1 preview image, used on tiles and as the case-study hero shot. */
 	image: string;
+	/** Extra screens for the gallery: 16:10 desktop views and 1:2 phone views. */
+	gallery: { src: string; kind: "desktop" | "mobile"; alt: string }[];
+	/** Live site. PLACEHOLDER projects have none. */
+	url?: string;
+	intro: string;
+	/** Challenge, idea, solution, result. */
+	story: [StoryStep, StoryStep, StoryStep, StoryStep];
 }
 
-/** PLACEHOLDER: fictional projects and preview images. */
+const views = (file: string, title: string): Project["gallery"] => [
+	{
+		src: `/projects/${file}-detail.svg`,
+		kind: "desktop",
+		alt: `Detail page of the ${title} website`,
+	},
+	{
+		src: `/projects/${file}-mobile.svg`,
+		kind: "mobile",
+		alt: `${title} website on a phone`,
+	},
+	{
+		src: `/projects/${file}.svg`,
+		kind: "desktop",
+		alt: `Home page of the ${title} website`,
+	},
+];
+
+/** PLACEHOLDER: fictional projects, copy and images. */
 export const projects: Project[] = [
 	{
 		slug: "alpenblick-hotel",
 		title: "Alpenblick Hotel",
 		tools: ["SvelteKit", "Booking"],
 		year: "2026",
+		service: "Websites",
 		image: "/projects/alpenblick.svg",
+		gallery: views("alpenblick", "Alpenblick Hotel"),
+		intro:
+			"A family-run mountain hotel with forty rooms and a view guests talk about for years. The new site lets that view sell the stay, and takes the booking in the same visit.",
+		story: [
+			{
+				title: "Challenge",
+				text: "Bookings ran through comparison portals with high commissions, while the hotel’s own site looked older than the building and broke on phones.",
+			},
+			{
+				title: "Idea",
+				text: "Lead with the view, then answer the three questions every guest has: which room, what it costs, and is it free on my dates.",
+			},
+			{
+				title: "Solution",
+				text: "A hand-built SvelteKit site in four languages, room pages with real photography, and direct booking connected to the hotel’s channel manager.",
+			},
+			{
+				title: "Result",
+				text: "Booking takes three steps on a phone, and guests who book direct get the best price without a portal in between.",
+			},
+		],
 	},
 	{
 		slug: "rhein-freight",
 		title: "Rhein Freight",
 		tools: ["TypeScript", "Dashboard"],
 		year: "2026",
+		service: "Web Apps",
 		image: "/projects/rhein.svg",
+		gallery: views("rhein", "Rhein Freight"),
+		intro:
+			"A Basel freight forwarder moving containers along the Rhine. We built the customer portal where shippers see every load, document and delay in one place.",
+		story: [
+			{
+				title: "Challenge",
+				text: "Customers phoned or emailed for every status update, and the team spent hours a day copying data between spreadsheets.",
+			},
+			{
+				title: "Idea",
+				text: "Give each customer one screen with their shipments, the next milestone and the documents they need, before they think to ask.",
+			},
+			{
+				title: "Solution",
+				text: "A TypeScript web app with secure logins, live status from the existing transport system and downloads for customs papers.",
+			},
+			{
+				title: "Result",
+				text: "Status calls became the exception, and customers find papers themselves at any hour.",
+			},
+		],
 	},
 	{
 		slug: "atelier-nord",
 		title: "Atelier Nord",
 		tools: ["Brand", "Astro"],
 		year: "2025",
+		service: "Brand & Identity",
 		image: "/projects/atelier.svg",
+		gallery: views("atelier", "Atelier Nord"),
+		intro:
+			"A small architecture practice with big ideas and no visual identity to match. We created the brand and a portfolio site that lets the buildings speak.",
+		story: [
+			{
+				title: "Challenge",
+				text: "Strong projects, but a logo made in a word processor and a portfolio sent as a forty-page PDF.",
+			},
+			{
+				title: "Idea",
+				text: "An identity as calm and precise as their drawings: one typeface, one accent colour, and a grid taken from their floor plans.",
+			},
+			{
+				title: "Solution",
+				text: "Logo, colours, type and templates, then a fast Astro site where each project reads like a short, illustrated story.",
+			},
+			{
+				title: "Result",
+				text: "Competition entries, business cards and the website now look like they come from the same studio.",
+			},
+		],
 	},
 	{
 		slug: "baeckerei-merian",
 		title: "Bäckerei Merian",
 		tools: ["Shopify", "Photography"],
 		year: "2025",
+		service: "E-Commerce",
 		image: "/projects/merian.svg",
+		gallery: views("merian", "Bäckerei Merian"),
+		intro:
+			"A third-generation bakery with two shops in Basel. Now regulars can order their weekend bread and celebration cakes online and pick them up warm.",
+		story: [
+			{
+				title: "Challenge",
+				text: "Orders came in by phone during the morning rush, and cake orders lived on paper slips by the till.",
+			},
+			{
+				title: "Idea",
+				text: "Make ordering as easy as walking in: choose a shop, a pickup time and the bread, then pay with TWINT.",
+			},
+			{
+				title: "Solution",
+				text: "A Shopify store with pickup slots per shop, a cake configurator and our own photography of the real counter.",
+			},
+			{
+				title: "Result",
+				text: "Phone orders moved online, and the team plans the morning bake from one clear list.",
+			},
+		],
 	},
 	{
 		slug: "kita-sonnenhof",
 		title: "Kita Sonnenhof",
 		tools: ["HTML", "CSS", "JavaScript"],
 		year: "2025",
+		service: "Websites",
 		image: "/projects/sonnenhof.svg",
+		gallery: views("sonnenhof", "Kita Sonnenhof"),
+		intro:
+			"A day-care centre for children from three months to school age. The site answers parents’ questions openly, from daily routines to fees.",
+		story: [
+			{
+				title: "Challenge",
+				text: "Parents looking for a place have many questions, and the old site answered almost none of them.",
+			},
+			{
+				title: "Idea",
+				text: "Show the place instead of describing it: real rooms, the team, the garden, and the fees on the page, not on request.",
+			},
+			{
+				title: "Solution",
+				text: "Hand-built in HTML, CSS and JavaScript: groups, fees with a sibling discount, a photo page and a simple enquiry form.",
+			},
+			{
+				title: "Result",
+				text: "Parents arrive at the first visit already informed, and enquiries come with the details the team needs.",
+			},
+		],
 	},
 	{
 		slug: "weingut-rebhalde",
 		title: "Weingut Rebhalde",
 		tools: ["Brand", "Shopify"],
 		year: "2024",
+		service: "E-Commerce",
 		image: "/projects/rebhalde.svg",
+		gallery: views("rebhalde", "Weingut Rebhalde"),
+		intro:
+			"A small vineyard above the Rhine. We refreshed the label design and built a shop where wine lovers order cases straight from the slope.",
+		story: [
+			{
+				title: "Challenge",
+				text: "The wines won awards, but sales depended on a yearly open day and a price list sent by email.",
+			},
+			{
+				title: "Idea",
+				text: "Bring the open day online: the slope, the family and the vintage story next to each bottle.",
+			},
+			{
+				title: "Solution",
+				text: "Refreshed labels, then a Shopify shop with age checks, case pricing and delivery across Switzerland.",
+			},
+			{
+				title: "Result",
+				text: "The vineyard sells all year, and returning customers reorder their favourite case in a few clicks.",
+			},
+		],
 	},
 ];
 

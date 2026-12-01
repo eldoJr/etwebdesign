@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1200" width="600" height="1200">
+  <title>Placeholder mobile view of Rhein Freight</title>
+  <rect width="600" height="1200" rx="48" fill="#0f1c2e"/>
+  <rect x="230" y="28" width="140" height="14" rx="7" fill="#e6edf5" fill-opacity="0.15"/>
+  <rect x="44" y="96" width="110" height="14" rx="7" fill="#e6edf5" fill-opacity="0.6"/>
+  <rect x="500" y="90" width="56" height="26" rx="13" fill="#e6edf5" fill-opacity="0.2"/>
+  <text x="44" y="300" fill="#e6edf5" font-family="Inter Tight, Helvetica, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-3">Rhein</text>
+  <text x="44" y="370" fill="#e6edf5" font-family="Inter Tight, Helvetica, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-3">Freight</text>
+  <rect x="44" y="410" width="420" height="14" rx="7" fill="#e6edf5" fill-opacity="0.35"/>
+  <rect x="44" y="436" width="320" height="14" rx="7" fill="#e6edf5" fill-opacity="0.25"/>
+  <rect x="44" y="490" width="200" height="56" rx="28" fill="#3d8bfd"/>
+  <rect x="44" y="600" width="512" height="420" rx="28" fill="#3d8bfd" fill-opacity="0.85"/>
+  <rect x="44" y="1050" width="300" height="16" rx="8" fill="#e6edf5" fill-opacity="0.5"/>
+  <text x="300" y="1150" text-anchor="middle" fill="#e6edf5" fill-opacity="0.45" font-family="Space Mono, monospace" font-size="16" letter-spacing="2">MOBILE · PLACEHOLDER</text>
+</svg>
