@@ -297,6 +297,11 @@ export interface ServicePillar {
 	/** Short label for the tab rail on small screens. */
 	short: string;
 	art: ServiceArtKind;
+	/** One-word verb used on the Services page, e.g. "Build". */
+	verb: string;
+	intro: string;
+	/** What every project in this area includes. */
+	includes: string[];
 	services: Service[];
 }
 
@@ -306,6 +311,16 @@ export const servicePillars: ServicePillar[] = [
 		label: "Websites",
 		short: "Websites",
 		art: "website",
+		verb: "Build",
+		intro:
+			"Fast, hand-coded websites that explain what you do in seconds and turn visitors into enquiries.",
+		includes: [
+			"Content and page structure",
+			"Custom design for every page",
+			"Hand-written, accessible code",
+			"SEO basics and analytics set up",
+			"Launch, training and handover",
+		],
 		services: [
 			{
 				slug: "website-design-development",
@@ -339,6 +354,16 @@ export const servicePillars: ServicePillar[] = [
 		label: "Brand & Identity",
 		short: "Brand",
 		art: "brand",
+		verb: "Brand",
+		intro:
+			"A clear position and an identity people recognise on a sign, a screen or a sticker.",
+		includes: [
+			"Workshop and positioning",
+			"Logo and visual identity",
+			"Colours, type and tokens",
+			"Templates and brand guide",
+			"Copy and tone of voice",
+		],
 		services: [
 			{
 				slug: "brand-strategy",
@@ -372,6 +397,16 @@ export const servicePillars: ServicePillar[] = [
 		label: "E-Commerce",
 		short: "Shop",
 		art: "shop",
+		verb: "Sell",
+		intro:
+			"Online shops that are easy to run day to day and built to turn browsers into orders.",
+		includes: [
+			"Shop setup and theme design",
+			"Product and category structure",
+			"Swiss payments and VAT",
+			"Shipping and pickup options",
+			"Training for your team",
+		],
 		services: [
 			{
 				slug: "shopify-stores",
@@ -405,6 +440,16 @@ export const servicePillars: ServicePillar[] = [
 		label: "Web Apps",
 		short: "Apps",
 		art: "app",
+		verb: "Automate",
+		intro:
+			"Custom tools, portals and integrations for the work your off-the-shelf software can’t handle.",
+		includes: [
+			"Discovery and user flows",
+			"Clickable prototype",
+			"Secure, tested build",
+			"Integrations with your tools",
+			"Hosting, monitoring and support",
+		],
 		services: [
 			{
 				slug: "web-applications",
@@ -438,6 +483,16 @@ export const servicePillars: ServicePillar[] = [
 		label: "Care & Growth",
 		short: "Care",
 		art: "care",
+		verb: "Grow",
+		intro:
+			"Ongoing care that keeps your site fast, found and up to date after launch.",
+		includes: [
+			"Swiss hosting and backups",
+			"Updates and security fixes",
+			"Speed and SEO monitoring",
+			"Privacy-first analytics",
+			"Monthly content hours",
+		],
 		services: [
 			{
 				slug: "seo",
@@ -528,4 +583,32 @@ export const tools: {
 	{ name: "Cloudflare", style: "accent" },
 	{ name: "Stripe", style: "outline" },
 	{ name: "Plausible", style: "ink" },
+];
+
+/** Questions shown on the Services page. */
+export const faqs = [
+	{
+		q: "Can we book just one service?",
+		a: "Yes. Plenty of clients start with a website or a brand refresh. The services are designed to work alone and fit together later.",
+	},
+	{
+		q: "How long does a project take?",
+		a: "A landing page takes about two weeks, a full website four to eight weeks, and shops or web apps a little longer. You get a timeline in the first proposal.",
+	},
+	{
+		q: "What does a website cost?",
+		a: "It depends on scope, so we quote a fixed price after a short call. No hourly surprises: the price in the proposal is the price you pay.",
+	},
+	{
+		q: "Do you use templates or page builders?",
+		a: "No. We design every project from scratch and write the code by hand, which keeps sites fast and easy to change later.",
+	},
+	{
+		q: "Can we edit the site ourselves?",
+		a: "Yes. We set up an editor that fits your team, from a simple CMS to Shopify, and show you how to use it at handover.",
+	},
+	{
+		q: "Do you look after the site after launch?",
+		a: "If you want us to. Our care plans cover Swiss hosting, updates, backups and small changes, all with one person to call.",
+	},
 ];
