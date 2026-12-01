@@ -49,16 +49,21 @@
 	   under backdrop-filter on the nav rail, leaving it unfilled. */
 }
 
+/* Solid pill for the header logo, nav and menu. The --bar-* values switch
+   while a dark section is behind the header. */
+@utility bar-pill {
+	color: var(--bar-text, var(--color-ink));
+	background: var(--bar-bg, var(--color-surface));
+	border: 1px solid var(--bar-border, var(--color-line));
+	box-shadow: 0 10px 30px -18px rgb(18 18 18 / 0.45);
+}
+
 .header-on-dark {
-	--glass-text: var(--color-bg);
-	--glass-bg: rgb(18 18 18 / 0.55);
-	--glass-border: rgb(255 255 255 / 0.14);
-	--glass-highlight: rgb(255 255 255 / 0.14);
-	/* Nav link colours on dark glass: 7:1 and 17:1 on the pill. */
-	--nav-muted: #a6a39a;
-	--nav-strong: var(--color-bg);
-	--nav-active-bg: var(--color-bg);
-	--nav-active-text: var(--color-ink);
+	--bar-text: var(--color-bg);
+	--bar-bg: #1d1d1d;
+	--bar-border: rgb(255 255 255 / 0.14);
+	--bar-blob: var(--color-bg);
+	--bar-blob-text: var(--color-ink);
 }
 
 @layer base {
