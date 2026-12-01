@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- Placeholder portrait. Replace with a real photo (4:5). -->
+  <title>Placeholder portrait of Eldo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#3a3936"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.7" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a6862"/>
+      <stop offset="1" stop-color="#2b2a28"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#light)"/>
+  <circle cx="430" cy="390" r="150" fill="url(#body)"/>
+  <path d="M130 1000c20-210 150-350 300-350s290 140 310 350z" fill="url(#body)"/>
+  <text x="40" y="64" fill="#ffffff" fill-opacity="0.55" font-family="Space Mono, monospace" font-size="22" letter-spacing="2">PORTRAIT · PLACEHOLDER</text>
+</svg>

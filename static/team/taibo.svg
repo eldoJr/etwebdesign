@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- Placeholder portrait. Replace with a real photo (4:5). -->
+  <title>Placeholder portrait of Taibo</title>
+  <defs>
+    <linearGradient id="bg" x1="1" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#34332f"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.25" cy="0.15" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#75736c"/>
+      <stop offset="1" stop-color="#262523"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#light)"/>
+  <circle cx="370" cy="400" r="145" fill="url(#body)"/>
+  <path d="M70 1000c25-220 145-355 300-355s285 135 305 355z" fill="url(#body)"/>
+  <text x="40" y="64" fill="#ffffff" fill-opacity="0.55" font-family="Space Mono, monospace" font-size="22" letter-spacing="2">PORTRAIT · PLACEHOLDER</text>
+</svg>
