@@ -170,7 +170,7 @@ $effect(() => {
 
 <style>
 	.link {
-		color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+		color: var(--color-muted);
 		transition: color 0.2s;
 	}
 
@@ -179,15 +179,18 @@ $effect(() => {
 		color: var(--color-ink);
 	}
 
+	/* Brand and ink are the same colour, so the current page is marked by
+	   weight (Space Mono keeps its width when bold) and by the lens. */
 	.link[aria-current='page'] {
-		color: var(--color-blue);
+		color: var(--color-brand);
+		font-weight: 700;
 	}
 
 	/* Mobile menu and the no-script fallback mark the current page with a fill. */
 	@media (width < 48rem) {
 		.link[aria-current='page'] {
-			background: var(--color-blue);
-			color: #fff;
+			background: var(--color-brand);
+			color: var(--color-on-brand);
 		}
 	}
 
@@ -214,11 +217,11 @@ $effect(() => {
 		pointer-events: none;
 		will-change: transform;
 		transition: opacity 0.3s;
-		background: rgb(58 28 255 / 0.05);
+		background: rgb(255 255 255 / 0.12);
 		box-shadow:
-			0 1px 2px rgb(17 17 17 / 0.08),
-			0 6px 14px -6px rgb(17 17 17 / 0.2),
-			0 14px 28px -14px rgb(58 28 255 / 0.35);
+			0 1px 2px rgb(18 18 18 / 0.08),
+			0 6px 14px -6px rgb(18 18 18 / 0.22),
+			0 14px 28px -14px rgb(255 61 0 / 0.28);
 	}
 
 	.lens-refract {
@@ -267,13 +270,13 @@ $effect(() => {
 		background: conic-gradient(
 			from 220deg,
 			rgb(255 255 255 / 0) 0deg,
-			rgb(255 75 43 / 0.55) 40deg,
+			rgb(255 61 0 / 0.55) 40deg,
 			rgb(255 200 90 / 0.45) 70deg,
 			rgb(120 220 160 / 0.4) 100deg,
-			rgb(58 28 255 / 0.55) 135deg,
-			rgb(170 110 255 / 0.45) 165deg,
+			rgb(90 130 255 / 0.45) 135deg,
+			rgb(170 110 255 / 0.4) 165deg,
 			rgb(255 255 255 / 0) 205deg,
-			rgb(58 28 255 / 0.3) 285deg,
+			rgb(90 130 255 / 0.25) 285deg,
 			rgb(255 120 190 / 0.25) 320deg,
 			rgb(255 255 255 / 0) 360deg
 		);

@@ -1,7 +1,7 @@
 <script lang="ts">
 interface Props {
 	name: string;
-	tone?: "accent" | "blue";
+	tone?: "accent" | "brand";
 	class?: string;
 	/** Root element, moved around by the hero choreography. */
 	el?: HTMLElement;
@@ -21,8 +21,9 @@ let {
 }: Props = $props();
 
 const tones = {
-	accent: { icon: "text-accent", fill: "bg-accent" },
-	blue: { icon: "text-blue", fill: "bg-blue" },
+	// Text on the accent uses on-accent: white would fail contrast.
+	accent: { icon: "text-accent", fill: "bg-accent text-on-accent" },
+	brand: { icon: "text-brand", fill: "bg-brand text-on-brand" },
 };
 </script>
 
@@ -47,13 +48,13 @@ const tones = {
 	</svg>
 	<span
 		bind:this={tag}
-		class="absolute top-3.5 left-3.5 rounded-sm px-2 py-[3px] font-mono text-[11px] whitespace-nowrap text-white {tones[tone].fill}"
+		class="absolute top-3.5 left-3.5 rounded-sm px-2 py-[3px] font-mono text-[11px] whitespace-nowrap {tones[tone].fill}"
 	>
 		{name}
 	</span>
 	<span
 		bind:this={say}
-		class="say absolute top-10 left-3.5 w-max max-w-[min(15rem,70vw)] px-3 py-2 text-[13px] leading-snug font-semibold text-white {tones[tone].fill}"
+		class="say absolute top-10 left-3.5 w-max max-w-[min(15rem,70vw)] px-3 py-2 text-[13px] leading-snug font-semibold {tones[tone].fill}"
 	></span>
 </span>
 

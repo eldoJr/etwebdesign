@@ -1,8 +1,8 @@
 /**
  * Hero choreography: two collaborator cursors "design" the hero live.
  *
- * Taibo drags out an artboard, the word pours in as draft ink, Taibo scales it
- * up by a selection handle, Eldo picks the brand blue from a palette, the rest
+ * Taibo drags out an artboard, the word pours in as grey draft ink, Taibo
+ * scales it up by a selection handle, Eldo picks the brand ink, the rest
  * of the hero fades up, Taibo draws the underline and a spacing guide flashes.
  * Afterwards the word can be grabbed by its selection box and snaps back.
  * Scrolling melts the ink away.
@@ -85,9 +85,9 @@ export function setupHero(refs: HeroRefs): () => void {
 
 	const fluid = InkFluid.create(refs.canvas, {
 		colors: {
-			ink: color("--color-blue", "#3a1cff"),
-			draft: color("--color-ink", "#111111"),
-			hot: color("--color-accent", "#ff4b2b"),
+			ink: color("--color-brand", "#121212"),
+			draft: color("--color-muted", "#64625c"),
+			hot: color("--color-accent", "#ff3d00"),
 		},
 		sweepArea: () => word.getBoundingClientRect(),
 	});
@@ -355,7 +355,7 @@ export function setupHero(refs: HeroRefs): () => void {
 		tl.call(
 			() => {
 				refs.palette.classList.add("is-picked");
-				ghosts.say(ELDO, `${color("--color-blue", "#3a1cff")} 💙`, 1500);
+				ghosts.say(ELDO, `${color("--color-brand", "#121212")} 🖤`, 1500);
 			},
 			[],
 			4.2,

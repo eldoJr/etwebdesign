@@ -85,7 +85,7 @@ onMount(() =>
 			data-hero-hide
 			class="w-fit origin-center font-display text-[length:27cqi] leading-[0.86] tracking-[-0.06em] md:text-[length:15.5cqi] md:leading-none {inked
 				? 'text-transparent'
-				: 'text-blue'}"
+				: 'text-brand'}"
 		>
 			<span class="sr-only">{lines.join('')}</span>
 			{#each rows as { row, letters } (row)}
@@ -105,7 +105,7 @@ onMount(() =>
 			class="text-[clamp(2rem,1.2rem+2.5vw,3.25rem)] leading-[1.2] font-semibold tracking-[-0.035em]"
 		>
 			<span class="block">Websites people</span>
-			<span bind:this={mark} class="relative inline-block text-blue">
+			<span bind:this={mark} class="relative inline-block text-brand">
 				never forget.
 				<svg
 					class="absolute -bottom-[0.26em] -left-[2%] h-[0.32em] w-[104%] overflow-visible"
@@ -131,34 +131,34 @@ onMount(() =>
 
 	<!-- Design tool overlay used by the intro and the draggable selection box. -->
 	<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-10 font-mono">
-		<div bind:this={frame} class="build absolute top-0 left-0 border border-blue">
+		<div bind:this={frame} class="build absolute top-0 left-0 border border-accent">
 			<span
-				class="absolute top-1.5 left-2 flex items-center gap-1.5 text-[11px] whitespace-nowrap text-blue"
+				class="absolute top-1.5 left-2 flex items-center gap-1.5 text-[11px] whitespace-nowrap text-ink"
 			>
-				<svg viewBox="0 0 12 12" class="size-[11px] fill-none stroke-current stroke-[1.2]">
+				<svg viewBox="0 0 12 12" class="size-[11px] fill-none stroke-accent stroke-[1.2]">
 					<path d="M3 0v12M9 0v12M0 3h12M0 9h12" />
 				</svg>
 				Hero · <span bind:this={frameName}>Desktop</span>
 			</span>
 		</div>
 
-		<div bind:this={box} class="build box absolute top-0 left-0 border-[1.5px] border-blue">
+		<div bind:this={box} class="build box absolute top-0 left-0 border-[1.5px] border-accent">
 			{#each ['nw', 'ne', 'sw', 'se'] as handle (handle)}
 				<i data-handle={handle} class="handle handle-{handle}"></i>
 			{/each}
 			<span
 				bind:this={boxSize}
-				class="absolute top-[calc(100%+8px)] right-0 rounded-sm bg-blue px-2 py-[3px] text-[11px] whitespace-nowrap text-white"
+				class="absolute top-[calc(100%+8px)] right-0 rounded-sm bg-accent px-2 py-[3px] text-[11px] whitespace-nowrap text-on-accent"
 			></span>
 		</div>
 
 		<div
 			bind:this={palette}
-			class="build palette absolute top-0 left-0 flex items-center gap-2 rounded-full border border-line bg-pill p-2 shadow-[0_6px_24px_-8px_rgb(17_17_17/0.25)]"
+			class="build palette absolute top-0 left-0 flex items-center gap-2 rounded-full border border-line bg-surface p-2 shadow-[0_6px_24px_-8px_rgb(17_17_17/0.25)]"
 		>
-			<span class="size-6 rounded-full bg-ink"></span>
+			<span class="size-6 rounded-full bg-muted"></span>
 			<span class="size-6 rounded-full bg-accent"></span>
-			<span bind:this={pickedSwatch} class="swatch size-6 rounded-full bg-blue"></span>
+			<span bind:this={pickedSwatch} class="swatch size-6 rounded-full bg-brand"></span>
 		</div>
 
 		<div bind:this={guide} class="build absolute top-0 left-0 w-px bg-accent">
@@ -166,14 +166,14 @@ onMount(() =>
 			<span class="absolute bottom-0 left-[-4px] h-px w-[9px] bg-accent"></span>
 			<span
 				bind:this={guideLabel}
-				class="absolute top-1/2 left-2 -translate-y-1/2 rounded-sm bg-accent px-1.5 py-0.5 text-[11px] text-white"
+				class="absolute top-1/2 left-2 -translate-y-1/2 rounded-sm bg-accent px-1.5 py-0.5 text-[11px] text-on-accent"
 			></span>
 		</div>
 	</div>
 
 	<CursorTag
 		name="Taibo"
-		tone="blue"
+		tone="brand"
 		class="top-[72.6%] left-[13.3%]"
 		bind:el={taibo.el}
 		bind:say={taibo.say}
@@ -203,7 +203,7 @@ onMount(() =>
 		position: absolute;
 		width: 11px;
 		height: 11px;
-		border: 1.5px solid var(--color-blue);
+		border: 1.5px solid var(--color-accent);
 		background: #fff;
 	}
 
@@ -252,8 +252,8 @@ onMount(() =>
 
 	.palette:global(.is-picked) .swatch {
 		box-shadow:
-			0 0 0 2px var(--color-pill),
-			0 0 0 4px var(--color-blue);
+			0 0 0 2px var(--color-surface),
+			0 0 0 4px var(--color-brand);
 	}
 
 	:global(.is-pulling) {
