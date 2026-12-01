@@ -1,1 +1,66 @@
 @import "tailwindcss";
+@import "@fontsource/archivo-black";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/space-mono";
+
+@theme {
+	--color-bg: #f3f0e8;
+	--color-blue: #3a1cff;
+	--color-ink: #111111;
+	--color-accent: #ff4b2b;
+	--color-line: #ddd8cc;
+	--color-pill: #f8f6f0;
+	--color-muted: #6b675e;
+
+	--font-display: "Archivo Black", sans-serif;
+	--font-body: "Inter Tight Variable", "Inter Tight", sans-serif;
+	--font-mono: "Space Mono", monospace;
+
+	--radius-sm: 0.5rem;
+	--radius-md: 0.75rem;
+	--radius-pill: 2rem;
+}
+
+/* Frosted glass surface for the header pills and menus. */
+@utility glass {
+	background: color-mix(in oklab, var(--color-pill) 58%, transparent);
+	border: 1px solid color-mix(in oklab, var(--color-line) 55%, white);
+	-webkit-backdrop-filter: blur(16px) saturate(1.6);
+	backdrop-filter: blur(16px) saturate(1.6);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.85),
+		inset 0 -1px 0 rgb(17 17 17 / 0.04),
+		0 1px 2px rgb(17 17 17 / 0.05),
+		0 10px 28px -14px rgb(17 17 17 / 0.22);
+}
+
+@layer base {
+	html {
+		/* Keep focused elements clear of the sticky header. */
+		scroll-padding-top: 6rem;
+	}
+
+	body {
+		background-color: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-body);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 2px;
+	}
+}
+
+/* Set in app.html before the page renders and removed by the hero intro.
+   The delayed reveal is a safety net in case scripts never run. */
+.hero-intro [data-hero-hide] {
+	opacity: 0;
+	animation: hero-reveal 0s 4s forwards;
+}
+
+@keyframes hero-reveal {
+	to {
+		opacity: 1;
+	}
+}

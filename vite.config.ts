@@ -13,6 +13,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
 			},
 			adapter: adapter(),
+			prerender: {
+				// Work, About us, Pricing and Contact pages are not built yet.
+				handleHttpError: "warn",
+			},
 		}),
 	],
 });
